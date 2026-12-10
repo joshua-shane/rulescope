@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+.cache/
+.env
+*.log
+
+# Generated reports (sarif/json drops land in the repo root during triage)
+*.sarif
+rulescope-report.*
+.rulescope-baseline.local.json

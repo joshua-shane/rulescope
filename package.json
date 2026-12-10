@@ -1,0 +1,57 @@
+{
+  "name": "rulescope",
+  "version": "0.1.0",
+  "description": "Lightweight SAST rule engine with real syntax trees (tree-sitter WASM, no native build) for JavaScript. 27 explainable rules with CWE mappings, precise node ranges, SARIF output, suppressions and baselines.",
+  "type": "module",
+  "bin": {
+    "rulescope": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md",
+    "docs/RULES.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node scripts/run-tests.mjs",
+    "rule-coverage": "node scripts/rule-coverage.mjs",
+    "docs:rules": "node scripts/generate-rules-doc.mjs",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "sast",
+    "static-analysis",
+    "security",
+    "tree-sitter",
+    "wasm",
+    "javascript",
+    "code-scanning",
+    "sarif",
+    "ci",
+    "devsecops"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/joshua-shane/rulescope"
+  },
+  "bugs": {
+    "url": "https://github.com/joshua-shane/rulescope/issues"
+  },
+  "homepage": "https://github.com/joshua-shane/rulescope#readme",
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@vscode/tree-sitter-wasm": "^0.3.1",
+    "web-tree-sitter": "^0.25.10"
+  }
+}
