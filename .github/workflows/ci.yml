@@ -26,7 +26,8 @@ jobs:
       # a clean tree must pass CI and a vulnerable tree must break it.
       - name: Vulnerable fixture must exit 1
         run: |
-          node dist/cli.js examples/vulnerable.js; rc=$?
+          rc=0
+          node dist/cli.js examples/vulnerable.js || rc=$?
           [ "$rc" -eq 1 ] || { echo "::error::examples/vulnerable.js should fail the gate (exit $rc)"; exit 1; }
       - name: Safe fixture must exit 0
         run: |
