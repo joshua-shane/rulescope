@@ -1,3 +1,5 @@
+<img src="assets/header.svg" width="100%" alt="rulescope by Joshua Shane — Cybersecurity x Fintech"/>
+
 # rulescope
 
 A lightweight SAST rule engine for JavaScript (and best-effort TypeScript) that
